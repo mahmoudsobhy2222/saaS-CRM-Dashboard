@@ -1,11 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 
-  <title>SaaS CRM Dashboard</title>
+  <title>Project Management App</title>
 
   <!-- Bootstrap -->
   <link
@@ -21,107 +20,232 @@
 
 <div id="app">
 
-  <!-- Sidebar -->
-  <div class="sidebar">
+  <!-- Navbar -->
 
-    <h2 class="logo">CRM</h2>
+  <nav class="navbar navbar-dark bg-dark px-4 py-3">
 
-    <ul class="menu">
-      <li class="active">Dashboard</li>
-      <li>Customers</li>
-      <li>Analytics</li>
-      <li>Messages</li>
-      <li>Settings</li>
-    </ul>
+    <h2 class="text-white">Project Manager</h2>
 
-  </div>
+    <div class="d-flex gap-3">
+
+      <input
+        type="text"
+        class="form-control"
+        placeholder="Search Task"
+        v-model="search"
+      />
+
+      <button
+        class="btn btn-warning"
+        data-bs-toggle="modal"
+        data-bs-target="#taskModal"
+      >
+        Add Task
+      </button>
+
+    </div>
+
+  </nav>
 
   <!-- Main -->
-  <div class="main-content">
 
-    <!-- Navbar -->
-    <nav class="navbar navbar-dark">
+  <div class="container-fluid mt-4">
 
-      <div>
-        <h3>Dashboard</h3>
-      </div>
+    <div class="row g-4">
 
-      <div class="search-box">
-        <input
-          type="text"
-          class="form-control"
-          placeholder="Search customer..."
-          v-model="search"
-        />
-      </div>
+      <!-- Todo -->
 
-    </nav>
+      <div class="col-md-4">
 
-    <!-- Cards -->
-    <div class="row mt-4">
+        <div class="board">
 
-      <div class="col-md-4 mb-3">
-        <div class="card dashboard-card">
-          <h5>Total Users</h5>
-          <h2>{{ customers.length }}</h2>
+          <h4>Todo</h4>
+
+          <div
+            class="task-card"
+            v-for="task in filteredTasks('Todo')"
+            :key="task.id"
+          >
+
+            <h5>{{ task.title }}</h5>
+
+            <p>{{ task.description }}</p>
+
+            <div class="d-flex gap-2 mt-3">
+
+              <button
+                class="btn btn-success btn-sm"
+                @click="moveTask(task,'Doing')"
+              >
+                Move
+              </button>
+
+              <button
+                class="btn btn-danger btn-sm"
+                @click="deleteTask(task.id)"
+              >
+                Delete
+              </button>
+
+            </div>
+
+          </div>
+
         </div>
+
       </div>
 
-      <div class="col-md-4 mb-3">
-        <div class="card dashboard-card">
-          <h5>Total Revenue</h5>
-          <h2>$12,500</h2>
+      <!-- Doing -->
+
+      <div class="col-md-4">
+
+        <div class="board">
+
+          <h4>Doing</h4>
+
+          <div
+            class="task-card"
+            v-for="task in filteredTasks('Doing')"
+            :key="task.id"
+          >
+
+            <h5>{{ task.title }}</h5>
+
+            <p>{{ task.description }}</p>
+
+            <div class="d-flex gap-2 mt-3">
+
+              <button
+                class="btn btn-primary btn-sm"
+                @click="moveTask(task,'Done')"
+              >
+                Move
+              </button>
+
+              <button
+                class="btn btn-danger btn-sm"
+                @click="deleteTask(task.id)"
+              >
+                Delete
+              </button>
+
+            </div>
+
+          </div>
+
         </div>
+
       </div>
 
-      <div class="col-md-4 mb-3">
-        <div class="card dashboard-card">
-          <h5>Active Projects</h5>
-          <h2>18</h2>
+      <!-- Done -->
+
+      <div class="col-md-4">
+
+        <div class="board">
+
+          <h4>Done</h4>
+
+          <div
+            class="task-card"
+            v-for="task in filteredTasks('Done')"
+            :key="task.id"
+          >
+
+            <h5>{{ task.title }}</h5>
+
+            <p>{{ task.description }}</p>
+
+            <button
+              class="btn btn-danger btn-sm mt-3"
+              @click="deleteTask(task.id)"
+            >
+              Delete
+            </button>
+
+          </div>
+
         </div>
+
       </div>
 
     </div>
 
-    <!-- Customers Table -->
-    <div class="card table-card mt-4">
+  </div>
 
-      <div class="card-body">
+  <!-- Modal -->
 
-        <h4 class="mb-4">Customers</h4>
+  <div
+    class="modal fade"
+    id="taskModal"
+    tabindex="-1"
+  >
 
-        <table class="table table-dark table-hover">
+    <div class="modal-dialog">
 
-          <thead>
-            <tr>
-              <th>Name</th>
-              <th>Email</th>
-              <th>Status</th>
-            </tr>
-          </thead>
+      <div class="modal-content">
 
-          <tbody>
+        <div class="modal-header">
 
-            <tr
-              v-for="customer in filteredCustomers"
-              :key="customer.id"
-            >
-              <td>{{ customer.name }}</td>
-              <td>{{ customer.email }}</td>
-              <td>
-                <span
-                  class="badge"
-                  :class="customer.status === 'Active'
-                  ? 'bg-success'
-                  : 'bg-danger'"
-                >
-                  {{ customer.status }}
-                </span>
+          <h5 class="modal-title">
+            Add New Task
+          </h5>
 
-                <!-- Vue -->
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+          ></button>
+
+        </div>
+
+        <div class="modal-body">
+
+          <input
+            type="text"
+            class="form-control mb-3"
+            placeholder="Task Title"
+            v-model="newTask.title"
+          />
+
+          <textarea
+            class="form-control"
+            placeholder="Task Description"
+            v-model="newTask.description"
+          ></textarea>
+
+        </div>
+
+        <div class="modal-footer">
+
+          <button
+            class="btn btn-dark"
+            @click="addTask"
+            data-bs-dismiss="modal"
+          >
+            Save Task
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<!-- Vue -->
+
 <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+
+<!-- Bootstrap -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
 <!-- JS -->
 
+<script src="app.js"></script>
 
-                <script src="sss.js"></script>
+</body>
+</html>

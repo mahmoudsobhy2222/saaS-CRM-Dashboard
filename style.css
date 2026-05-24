@@ -5,119 +5,61 @@
 }
 
 body{
-    background:#111827;
-    color:white;
+    background:#f1f5f9;
     font-family:Arial, Helvetica, sans-serif;
 }
 
-/* Layout */
-
-#app{
-    display:flex;
-    min-height:100vh;
+.board{
+    background:white;
+    border-radius:15px;
+    padding:20px;
+    min-height:500px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.08);
 }
 
-/* Sidebar */
-
-.sidebar{
-    width:250px;
-    background:#1f2937;
-    padding:30px 20px;
-}
-
-.logo{
-    text-align:center;
-    margin-bottom:40px;
-    color:#3b82f6;
+.board h4{
+    margin-bottom:20px;
     font-weight:bold;
 }
 
-.menu{
-    list-style:none;
-}
-
-.menu li{
+.task-card{
+    background:#e2e8f0;
     padding:15px;
-    margin-bottom:10px;
     border-radius:10px;
-    cursor:pointer;
+    margin-bottom:15px;
     transition:0.3s;
 }
 
-.menu li:hover{
-    background:#374151;
+.task-card:hover{
+    transform:translateY(-5px);
 }
 
-.active{
-    background:#3b82f6;
+.task-card h5{
+    font-size:20px;
+    margin-bottom:10px;
 }
 
-/* Main */
-
-.main-content{
-    flex:1;
-    padding:30px;
+.task-card p{
+    color:#475569;
 }
 
-/* Navbar */
-
-.navbar{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-}
-
-.search-box{
-    width:300px;
-}
-
-/* Cards */
-
-.dashboard-card{
-    background:#1f2937;
-    border:none;
-    padding:25px;
-    border-radius:15px;
-    color:white;
-}
-
-.dashboard-card h5{
-    color:#9ca3af;
-}
-
-.dashboard-card h2{
-    margin-top:10px;
-    font-size:35px;
-}
-
-/* Table */
-
-.table-card{
-    background:#1f2937;
-    border:none;
+.modal-content{
     border-radius:15px;
 }
 
-/* Responsive */
+.btn{
+    border-radius:10px;
+}
 
 @media(max-width:768px){
 
-    #app{
-        flex-direction:column;
-    }
-
-    .sidebar{
-        width:100%;
-    }
-
     .navbar{
         flex-direction:column;
-        gap:20px;
-        align-items:flex-start;
+        gap:15px;
     }
 
-    .search-box{
+    .navbar .d-flex{
         width:100%;
+        flex-direction:column;
     }
-
 }
